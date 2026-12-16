@@ -1,0 +1,67 @@
+{
+  "model": "latent_voxel_3d",
+  "study": "Separate tactile V3 study",
+  "offline_scenes": 100,
+  "ordered_pairs_per_scene": 12,
+  "axes": [
+    "+X",
+    "-X",
+    "+Y",
+    "-Y",
+    "+Z",
+    "-Z"
+  ],
+  "direction_support_after_10": [
+    154,
+    154,
+    446,
+    446,
+    0,
+    0
+  ],
+  "class_aligned": true,
+  "per_probe": [
+    {
+      "step": 1.0,
+      "completed": 100.0,
+      "chamfer_mm": 19.06940155,
+      "iou": 0.24416531,
+      "direction_acc": 0.70666667,
+      "distance_mae_cm": 3.34597836
+    },
+    {
+      "step": 3.0,
+      "completed": 100.0,
+      "chamfer_mm": 19.3788056,
+      "iou": 0.32746541,
+      "direction_acc": 0.80666667,
+      "distance_mae_cm": 3.00369077
+    },
+    {
+      "step": 6.0,
+      "completed": 100.0,
+      "chamfer_mm": 18.85104982,
+      "iou": 0.34571098,
+      "direction_acc": 0.85583333,
+      "distance_mae_cm": 2.81550155
+    },
+    {
+      "step": 10.0,
+      "completed": 100.0,
+      "chamfer_mm": 18.35246739,
+      "iou": 0.3505239,
+      "direction_acc": 0.8575,
+      "distance_mae_cm": 2.89058221
+    }
+  ],
+  "closed_loop": {
+    "trials": 50,
+    "target_touched": 46,
+    "target_localized": 41,
+    "dish_touched": 42,
+    "dish_localized": 37,
+    "completed": 15,
+    "overspeed": 4,
+    "penetration_ge_5mm": 0
+  }
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TacSpace-Bench · Tactile 3D mapping and spatial reasoning</title>
+<meta name="description" content="Explore dexterous robot touch in 3D. Replay simulated tactile contacts, examine predicted occupancy and check spatial relations against measured geometry.">
+<meta name="theme-color" content="#f7faff">
+<meta property="og:title" content="TacSpace-Bench"><meta property="og:description" content="Tactile 3D mapping and spatial reasoning for dexterous manipulation">
+<meta property="og:image" content="https://luchuan1.github.io/TacSpace-Bench/assets/preview.png">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="maps.js"></script><script defer src="study.js"></script>
+<script defer src="spatial.js"></script><script defer src="site.js"></script>
+</head>
+<body id="top">
+<header><nav class="wrap"><a class="identity" href="#top"><img src="assets/mark.svg" width="33" height="33" alt="">TacSpace<span>-Bench</span></a>
+<div class="menu"><a href="#explore">Replays</a><a href="#reconstruction">3D reconstruction</a><a href="#protocol">Protocol</a><a href="#results">Results</a></div>
+<a class="mobile-link" href="#reconstruction">3D study</a>
+<a class="github" href="https://github.com/luchuan1/TacSpace-Bench"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.6 22.42c.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.32-1.28-1.67-1.28-1.67-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.75 2.68 1.24 3.34.95.1-.74.4-1.24.73-1.53-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.4-5.25 5.68.41.36.78 1.05.78 2.12v3.16c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .8"/></svg> GitHub ↗</a>
+</nav></header>
+<main>
+<section class="hero"><div class="wrap">
+<div class="eyebrow">Research preview <i></i> v1.4</div>
+<h1>Tac<em>Space</em>-Bench</h1>
+<p>Tactile 3D mapping and spatial reasoning for dexterous manipulation</p>
+<div class="byline">G1 EDU × RH56DFQ <i></i> MuJoCo simulation <i></i> 100 Hz control</div>
+</div></section>
+<section id="explore" class="wrap" aria-label="Explore four expert demonstrations">
+<div class="select" aria-label="Select a training replay">
+<button data-tag="space" aria-pressed="true">Spatial relations</button>
+<button data-tag="object" aria-pressed="false">Object recognition</button>
+<button data-tag="property" aria-pressed="false">Hidden properties</button>
+<button data-tag="sighted" aria-pressed="false">Object placement</button>
+</div>
+<figure><div class="lab">
+<div class="brief"><small id="suite">Tac-BlindBox3D</small><h2 id="question">Find the object left of the raised one and put it in the dish.</h2></div>
+<div class="twins">
+<div class="screen">
+<video id="movie" muted loop playsinline preload="metadata" poster="assets/space.jpg" aria-label="Observer camera replaying archived expert actions in MuJoCo"></video>
+<div class="badge"><i></i> Expert replay</div>
+<div class="cam" id="input"><video id="rgb" muted loop playsinline hidden aria-label="Recorded head camera"></video><span id="vision">RGB off</span></div>
+</div>
+<div class="scene">
+<canvas id="map" tabindex="0" role="img" aria-label="Rotate the spatial contact map with the arrow keys or drag. The hand is drawn from recorded kinematics."></canvas>
+<div class="mapname">3D contact map</div>
+<div class="view"><button id="voxels" aria-pressed="true" title="Toggle 6 × 6 × 6 cumulative touch cells">Voxels</button><button id="resetView" aria-label="Reset contact map rotation" title="Reset viewpoint">↺</button></div>
+<div class="legend"><span><i></i> Touch</span><span class="legend-line">Hand FK</span><span id="count"></span></div>
+</div></div>
+<div class="controls">
+<button id="toggle" aria-label="Play replay">▶</button>
+<time id="clock">0.0 s</time>
+<div class="rail"><svg viewBox="0 0 1000 44" preserveAspectRatio="none" role="img" aria-label="Maximum normal force above the detection threshold across five fingertips, sampled at 100 Hz"><path id="area" fill="#7baaf4" opacity=".32"/><path id="trace" fill="none" stroke="#6593e8" stroke-width="1.4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
+<input id="seek" type="range" min="0" max="10000" value="0" aria-label="Seek to simulation time"></div>
+<time id="end"></time><button id="speed" title="Change playback speed" aria-label="Change playback speed">4×</button>
+<output id="force">0.00 N</output></div>
+<div id="events" aria-label="Jump to a recorded event"></div>
+</div>
+<figcaption><span id="caption"></span><a id="direct" href="assets/space.mp4" download>Download MP4 ↓</a></figcaption></figure>
+<details class="explain"><summary>How the map is built</summary><p>Each mark records the position of a loaded sensor pad in the robot frame. The six pads cover five fingertips and the palm. Tactile center of pressure and forward kinematics (FK) give a 3D position when normal force exceeds 0.05 N. The robot stores touched cells in a 6 × 6 × 6 grid. A cell records contact history, including transported objects. Unobserved space remains unknown.</p>
+<p>Drag the map to rotate it. The light hand outline uses robot kinematics sampled at 10 Hz. Contact events use the full 100 Hz trace. The waveform shows the strongest fingertip above the detection threshold at each 100 Hz sample. The spatial replay labels identify touched bodies retrospectively using the audit record. Distances compare contact points in the v1.2 expert replay. The observer camera and labels are hidden from the acting policy.</p>
+<p><a href="credits.html">Replay sources and visual adjustments ↗</a></p></details>
+</section>
+<section id="reconstruction" class="wrap section">
+<div class="kicker">01 &nbsp; / &nbsp; 3D reconstruction <span>Earlier V3 study</span></div>
+<div class="split"><h2>From contacts to shape</h2><p>Can a model infer the surfaces between sparse touches? A frozen voxel network reads tactile signals, proprioception and an instruction. Explore its predictions after four successive probes in one simulated validation scene. The reference geometry is used only for comparison.</p></div>
+<div class="studybox">
+<div class="toolbar"><div class="probeLine">After probe <div id="probes" class="switch" aria-label="Probe number"><button data-probe="1">1</button><button data-probe="2">2</button><button data-probe="3">3</button><button data-probe="4">4</button></div></div>
+<div class="actions"><label><input type="checkbox" id="showHits" checked> Touch samples</label><button id="resetStudy" aria-label="Reset both 3D viewpoints">Reset view ↺</button></div></div>
+<div class="twins fields">
+<div><span>Predicted occupancy</span><canvas id="prediction" tabindex="0" role="img" aria-label="Predicted 3D occupancy. Drag or use arrow keys to rotate both fields."></canvas></div>
+<div><span>Simulator reference</span><canvas id="reference" tabindex="0" role="img" aria-label="Reference occupancy. Both views have the same scale and camera."></canvas></div>
+</div>
+<div class="toolbar studyfoot"><div><b id="numhits"></b> contact samples &nbsp; · &nbsp; IoU <b id="iou"></b> &nbsp; · &nbsp; Chamfer <b id="chamfer"></b></div><small>Drag to orbit both views</small></div>
+</div>
+<div class="relation"><div><h3>Where is one object relative to another?</h3><p>Choose a pair to connect their centers (1 → 2). The model estimates direction and distance separately from its center coordinates, so the two predictions can disagree.</p></div>
+<div class="readout"><div class="selectors"><select id="from" aria-label="From object"></select><span>→</span><select id="to" aria-label="To object"></select></div>
+<div id="pairresult" aria-live="polite"></div></div></div>
+<p class="footnote">This example uses a separate V3 model on a recorded validation sequence selected for one distinct item per probe. Orange points mark touch samples. Blue and gray cells show predicted and reference occupancy on the same 40 × 64 × 45 grid. Predictions in untouched regions reflect learned shape priors.</p>
+<h3 class="studytitle">How well does the model recover spatial relations?</h3>
+<div class="numbers study-stats"><div><b>85.75%</b> horizontal direction accuracy</div><div><b>2.89 <small>cm</small></b> mean distance error</div><div><b>18.35 <small>mm</small></b> surface Chamfer distance</div><div><b>0.351</b> occupancy IoU</div></div>
+<p class="footnote">Offline V3 study · 100 scenes after ten shared probes. Direction accuracy rose from 70.67% at probe one to 85.75% at probe ten. Scoring aligned object classes across 1,200 ordered pairs of three objects and a dish. All dominant directions were horizontal. Vertical generalization remains untested in this study. <a href="spatial-study.json" download>Study data ↓</a></p>
+<details><summary>What happened during closed-loop manipulation?</summary><p>In a separate set of 50 simulated V3 trials, the same model touched the instructed object in 46 and localized it in 41. Localization required touch, a correct semantic match and a center estimate within 5 cm. It touched the dish in 42 trials, localized it in 37 and completed placement in 15. Four trials recorded overspeed. None reached 5 mm penetration.</p><p>The earlier V3 study used a different task protocol and model. Its scores are independent of the TacSpace-Bench v1.4 development results below.</p></details>
+</section>
+<section id="protocol" class="wrap section">
+<div class="kicker">02 &nbsp; / &nbsp; Protocol</div>
+<div class="split"><h2>What does touch add?</h2><p>A robot may touch the right object, then lose it before the lift. We track four milestones so that a failed trial still tells us where control broke down. The policy receives language, joint state and its assigned sensory inputs.</p></div>
+<div class="steps">
+<article><small>S1</small><h3>Probe</h3><p>Establish sustained fingertip contact with an object.</p></article>
+<article><small>S2</small><h3>Select</h3><p>Grip the instructed object from both sides and begin lifting.</p></article>
+<article><small>S3</small><h3>Lift</h3><p>Raise the object clear of its support and maintain the lift.</p></article>
+<article><small>S4</small><h3>Complete</h3><p>Hold the target steady or release it into the requested container.</p></article>
+</div>
+<p class="footnote">For sequential recognition, a successful lift exceeds 4 cm for one full second. Lifting a distractor above 4 cm ends the trial. We also check joint speed, penetration, command limits and screen collisions.</p>
+</section>
+<section id="results" class="wrap section">
+<div class="kicker">03 &nbsp; / &nbsp; Development results <span>TacSpace-Bench v1.4</span></div>
+<div class="split"><h2>Recognition after rejection</h2><p>With vision masked, tactile BC completed <b>8 of 20</b> recognition trials. Five successes required rejecting at least one distractor. The matched model without touch completed <b>2 of 20</b>, both on the first presentation.</p></div>
+<div id="paired" role="group" aria-label="Paired development trials by target position"></div><div class="tablebar"><div class="switch"><button data-split="development" aria-pressed="true">Development</button><button data-split="seen" aria-pressed="false">Training check</button></div><a href="results.json" download>Results JSON ↓</a></div>
+<div class="scroll"><table><thead><tr><th>Task · Policy</th><th>Success</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>Speed / Depth</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="footnote" id="scope"></p>
+<details><summary>How should I interpret the comparison?</summary><p>On the same 20 development scenes, tactile BC won six paired trials and lost none against the matched BC without touch (one-sided exact McNemar p = 0.015625). Against a theoretical one-in-three slot guess, 8/20 gives a one-sided binomial p = 0.339. These tests ask different questions.</p>
+<p>Both BC variants failed to complete the hidden-property task. The sighted policies also failed to place the requested object. The clips above show successful expert executions. The model results cover one training seed and exclude the sealed 120-trial evaluation.</p></details>
+</section>
+<section id="data" class="wrap section">
+<div class="kicker">04 &nbsp; / &nbsp; Data &amp; scope</div><div class="split"><h2>Inside the benchmark</h2><p>Four suites contain ten instruction templates each. The current training selection covers three settings, with 200 demonstrations per setting in both HDF5 and LeRobot v2.1. The spatial replay comes from an earlier training collection.</p></div>
+<div class="numbers"><div><b>40</b> task templates</div><div><b>600</b> demonstrations</div><div><b>3</b> tactile formats</div><div><b>120</b> sealed trials</div></div>
+<details><summary>Recording notes and asset credits</summary>
+<p>All movies replay archived training actions under MuJoCo dynamics. An external camera, studio lighting and an extended tabletop in the display layer reveal the motion. Occlusion panels are hidden in this observer view. The policy camera uses the original recorded imagery or a zero image. The force trace shows the highest active fingertip normal force every 10 ms. Values at or below 0.05 N appear as zero. Playhead times refer to simulation time.</p>
+<p>Models use a Unitree G1 EDU and an Inspire RH56DFQ hand in simulation. Object geometry includes scaled, reoriented and recolored derivatives from <a href="https://research.google/blog/scanned-objects-by-google-research-a-dataset-of-3d-scanned-common-household-items/">Google Scanned Objects</a> and the <a href="https://ycb-benchmarks.s3.amazonaws.com/index.html">YCB Object Set</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. See the <a href="credits.html">replay sources</a> for details.</p></details>
+</section>
+</main>
+<footer class="wrap"><span>TacSpace-Bench &nbsp; / &nbsp; Research preview</span><a href="#top">Back to top ↑</a></footer>
+</body></html>
